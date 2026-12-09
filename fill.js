@@ -230,6 +230,19 @@ function bmMy(d,maxTries){
     if(tries>=MT){clearInterval(t);note('MDAC 助手：等待表单超时。若页面仍被弹窗遮挡，请点弹窗右上角 ×；再点官网 REGISTER 进入申报表单页；表单出现后如未自动填入，请刷新本页重试',true)}
   },1500);
 }
+function bmId(d){
+  /* 印尼 All Indonesia：多步骤 React 表单，尽力预填个人信息文本字段（前缀选择器，id 带动态后缀）。
+     国籍/出生地下拉、性别、旅行/地址/声明为自定义控件，提示用户核对补全后亲自提交。 */
+  var MT=180,tries=0,banner=null;
+  function note(m){if(!banner){banner=document.createElement('div');banner.style.cssText='position:fixed;left:14px;bottom:14px;z-index:2147483647;background:#0B2447;color:#fff;font:13px/1.6 system-ui,-apple-system,sans-serif;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:360px';banner.title='点击关闭';banner.addEventListener('click',function(){banner.remove();banner=null});document.body.appendChild(banner)}banner.textContent=m}
+  function q(p){return document.querySelector(p)}
+  function setV(sel,v){var el=q(sel);if(!el||!v)return 0;try{var ds=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value');ds.set.call(el,v)}catch(e){el.value=v}el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));return 1}
+  function dmy(iso){if(!iso)return'';var p=String(iso).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(iso)}
+  function fill(){var n=0;n+=setV('input[id^="spi_full_name_"]',d.name);n+=setV('input[id^="spi_passport_no_"]',d.passport);n+=setV('input[id^="spi_mobile_no_"]',d.mobile);n+=setV('input[id^="spi_email_"]',d.email);n+=setV('input[id^="spi_dob_"]',dmy(d.dob));n+=setV('input[id^="spi_date_of_passport_expiry_"]',dmy(d.passportExp));return n}
+  function gender(){try{var s=String(d.sex||'').toUpperCase();var want=/F|PEREMPUAN|女/.test(s)?'PEREMPUAN':'LAKI-LAKI';var els=Array.prototype.slice.call(document.querySelectorAll('input')).filter(function(e){return e.value===want});if(els[0]){var t=els[0].closest('label')||els[0].parentElement;['mousedown','mouseup','click'].forEach(function(ev){t.dispatchEvent(new MouseEvent(ev,{bubbles:true,cancelable:true,view:window}))})}}catch(e){}}
+  function tick(){tries++;if(q('input[id^="spi_full_name_"]')){fill();gender();note('印尼 All Indonesia：已尽力填入个人信息（姓名/护照号/手机/邮箱/日期）。国籍/出生地下拉、性别、旅行详情、地址与各项声明请逐步核对补全，最后由你亲自提交。');return}if(tries<MT)setTimeout(tick,1000);else note('印尼 All Indonesia：未检测到个人信息表单。请先选「外国访客 / Foreign Visitor」进入表单；资料已暂存，进入后会自动尝试填入。')}
+  tick();
+}
 function bmTh(d){
   var banner=null;
   function note(m,s){
@@ -459,6 +472,10 @@ function bmTh(d){
         if(!d||!d.passport){bail('填表码无效：请回到入境卡助手页面，重新点「生成填表码」复制后再试');return}
       }
       if(!d)return;
+      if(d.dest==='ID'){
+        bmId(d);
+        return;
+      }
       if(d.dest==='TH'){
         bmTh(d);
         return;
