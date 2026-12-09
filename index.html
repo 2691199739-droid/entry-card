@@ -258,6 +258,73 @@ footer .fine{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;f
 /* ===== Toast ===== */
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-size:13.5px;font-weight:600;border-radius:12px;padding:11px 20px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;box-shadow:0 10px 30px rgba(2,12,30,.4);max-width:88vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== 视觉升级 261111r（纯样式层，不改结构与行为） ===== */
+:root{
+  --paper:#F5F7FB;
+  --radius:18px;
+  --shadow-sm:0 1px 2px rgba(10,31,68,.06);
+  --shadow:0 1px 2px rgba(10,31,68,.05),0 12px 32px rgba(10,31,68,.09);
+  --shadow-lg:0 2px 4px rgba(10,31,68,.06),0 20px 48px rgba(10,31,68,.14);
+}
+::selection{background:var(--yellow-soft);color:var(--navy)}
+body{background:radial-gradient(1100px 380px at 88% -60px,rgba(255,199,44,.10),transparent 62%),radial-gradient(900px 360px at -8% -40px,rgba(26,58,112,.07),transparent 60%),var(--paper)}
+section{scroll-margin-top:78px}
+.topbar{background:rgba(255,255,255,.86);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);border-bottom:1px solid rgba(228,233,241,.85);box-shadow:0 6px 20px rgba(10,31,68,.05)}
+.brand .mark{border-radius:10px;box-shadow:0 4px 12px rgba(10,31,68,.25)}
+.nav a{border-radius:9px}
+.nav a.on{box-shadow:inset 0 0 0 1px rgba(240,176,0,.35)}
+.hero{background:linear-gradient(180deg,#E9EEF7 0%,rgba(245,247,251,0) 78%);padding:50px 0 64px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 250px at 80% 0%,rgba(255,199,44,.16),transparent 66%);pointer-events:none}
+.hero h1{font-size:32px;letter-spacing:-.8px}
+@media(min-width:900px){.hero h1{font-size:44px}}
+.hero .pill{border-color:rgba(203,212,226,.75);box-shadow:0 2px 8px rgba(10,31,68,.07)}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero .wrap>div:first-child,.hero .wrap>.demo-card{animation:riseIn .55s cubic-bezier(.2,.7,.3,1) both}
+.hero .wrap>.demo-card{animation-delay:.08s}
+.country-card{position:relative;overflow:hidden;border-radius:18px;padding:18px;border:1px solid rgba(228,233,241,.95);box-shadow:0 1px 2px rgba(10,31,68,.05),0 8px 24px rgba(10,31,68,.06);animation:riseIn .5s cubic-bezier(.2,.7,.3,1) both}
+.country-cards .country-card:nth-child(2){animation-delay:.06s}
+.country-cards .country-card:nth-child(3){animation-delay:.12s}
+.country-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc-accent,linear-gradient(180deg,#FFC72C,#F0B000))}
+.country-card[data-dest="MY"]{--cc-accent:linear-gradient(180deg,#FFD75E,#F0B000)}
+.country-card[data-dest="TH"]{--cc-accent:linear-gradient(180deg,#274B8F,#C8102E)}
+.country-card[data-dest="ID"]{--cc-accent:linear-gradient(180deg,#E4322B,#9E1B1B)}
+.country-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(240,176,0,.5)}
+.cc-flag{border-radius:9px;box-shadow:0 2px 8px rgba(10,31,68,.22);outline:1px solid rgba(10,31,68,.08)}
+.cc-body b{font-size:17px;letter-spacing:-.2px}
+.cc-go{background:linear-gradient(145deg,#FFD75E,var(--yellow-d));box-shadow:0 4px 12px rgba(240,176,0,.38)}
+.btn{border-radius:12px}
+.btn-yellow{background:linear-gradient(180deg,#FFD75E 0%,var(--yellow) 55%,#F5B800 100%);box-shadow:0 6px 18px rgba(240,176,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-yellow:hover{background:linear-gradient(180deg,#FFCF3D 0%,var(--yellow-d) 100%);box-shadow:0 8px 22px rgba(240,176,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-navy{background:linear-gradient(180deg,var(--navy3),var(--navy));box-shadow:0 6px 18px rgba(10,31,68,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-navy:hover{background:linear-gradient(180deg,#20468A,var(--navy2))}
+.btn-line{box-shadow:var(--shadow-sm)}
+.dest-bar{background:linear-gradient(180deg,#F3F7FD,#EAF0FA);border:1px solid rgba(203,212,226,.7);border-radius:14px}
+.panel{border-radius:20px;border:1px solid rgba(228,233,241,.95);box-shadow:var(--shadow)}
+.panel>h3{font-size:19px;letter-spacing:-.2px}
+.field input,.field select{background:#FBFCFE;border-radius:12px;height:48px}
+.field input:focus,.field select:focus{background:#fff;box-shadow:0 0 0 4px rgba(26,58,112,.10),0 2px 6px rgba(10,31,68,.05)}
+.field.err input,.field.err select{background:var(--red-soft)}
+.step{border-radius:18px}
+.step:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.fact{border-radius:16px}
+.faq details{border-radius:14px;transition:box-shadow .2s,border-color .2s}
+.faq details[open]{box-shadow:var(--shadow-sm);border-color:var(--line-2)}
+.kv{border-radius:14px}
+.kv dt{background:#F7F9FC}
+.upload-zone{border-radius:18px}
+.upload-zone .ic{border-radius:16px;background:linear-gradient(150deg,var(--navy2),var(--navy3));box-shadow:0 8px 20px rgba(10,31,68,.28)}
+.notice,.warn{border-radius:12px}
+footer{background:linear-gradient(180deg,#10294F 0%,var(--navy) 100%);color:#AEBBD3;border-top:none;margin-top:36px}
+footer h5{color:#fff}
+footer p,footer li{color:#AEBBD3}
+footer a{color:#FFD75E}
+footer a:hover{color:#FFE49A}
+footer .brand{color:#fff}
+footer .brand small{color:#8FA0BF}
+footer .brand .mark{background:rgba(255,255,255,.10);outline:1px solid rgba(255,255,255,.18);box-shadow:none}
+footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
+#toast{background:rgba(10,31,68,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:12px 22px;box-shadow:0 12px 34px rgba(2,12,30,.45);bottom:calc(26px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -285,8 +352,8 @@ footer .fine{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;f
       <div>
         <span class="pill"><span class="dot"></span>入境卡办理助手 · 官方免费 · 本工具辅助填写</span>
         <h1>一次填写资料，<br>自动录入官方入境卡系统</h1>
-        <div class="en">MDAC / TDAC — fill once, auto-complete the official portals</div>
-        <p class="lead"><span class="zh">点击下方卡片进入办理：填好资料、点「一键跳转」，官方入境卡页面会自动打开并一键录入全部字段，你只需核对并亲手提交。</span>Fill in your details below — the official arrival card opens and auto-completes; you just verify and submit.</p>
+        <div class="en">MDAC / TDAC / AIAC — fill once, auto-complete the official portals</div>
+        <p class="lead"><span class="zh">点击下方卡片进入办理：填好资料、点「一键跳转」，官方入境卡页面会自动打开并尽力录入字段，你只需核对补全并亲手提交。</span>Fill in your details below — the official arrival card opens and auto-completes; you just verify and submit.</p>
         <div class="country-cards">
           <a class="country-card" href="#/apply" data-dest="MY">
             <span class="cc-flag" aria-hidden="true"><svg viewBox="0 0 32 22"><rect width="32" height="22" fill="#fff"/><rect y="1.2" width="32" height="3.2" fill="#C8102E"/><rect y="8.8" width="32" height="3.2" fill="#C8102E"/><rect y="17.6" width="32" height="3.2" fill="#C8102E"/><rect width="14.5" height="22" fill="#012169"/><path d="M8.6 7.6a3.8 3.8 0 100 6.8 4.8 4.8 0 01-1.4-6.7 3.4 3.4 0 011.4-.1z" fill="#FFC72C"/><circle cx="10.4" cy="9.1" r=".8" fill="#FFC72C"/></svg></span>
@@ -531,7 +598,7 @@ footer .fine{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;f
           <span id="travelZoneSub">只需去程机票截图 · 抵达日期、航班号、出发国自动填入 · 返程与酒店无需截图，识别到抵达日期后自动生成（可修改） · Click or drag screenshots</span>
         </div>
         <div class="ocr-status" id="travelStatus"><span class="spin"></span><span id="travelMsg"></span></div>
-        <div class="en" id="pageVer" style="font-size:11px;color:var(--mut);margin-top:6px">版本 261111q</div>
+        <div class="en" id="pageVer" style="font-size:11px;color:var(--mut);margin-top:6px">版本 261111r</div>
         <div class="grid">
           <div class="field" data-f="arrival">
             <label for="f-arrival">抵达日期<span class="en">Date of Arrival</span><span class="req">*</span></label>
