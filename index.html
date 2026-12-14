@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>入境卡办理助手 · 马来西亚 / 泰国 / 印度尼西亚</title>
+<title>入境卡办理助手 · 马来西亚 MDAC</title>
 <meta name="theme-color" content="#0A1F44">
 <!-- 刻意不设 apple-mobile-web-app-capable=yes：主屏幕图标以 Safari 普通标签页打开，
      填表脚本（Stay）才能运行并自动填表 -->
@@ -106,13 +106,12 @@ h2{font-size:26px;line-height:1.3;letter-spacing:-.3px;margin-bottom:6px}
 [data-f="purpose"],[data-f="occupation"],[data-f="deptflight"]{display:none}
 body.dest-th [data-f="purpose"],body.dest-th [data-f="occupation"],body.dest-th [data-f="deptflight"]{display:block}
 body.dest-th [data-f="passportExp"],body.dest-th [data-f="pob"]{display:none}
-body.dest-id [data-f="purpose"],body.dest-id [data-f="occupation"],body.dest-id [data-f="deptflight"],body.dest-id [data-f="departure"]{display:none}
-body.dest-id [data-f="passportExp"],body.dest-id [data-f="pob"]{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:13px 22px;font-size:15px;font-weight:700;text-decoration:none;border:none;min-height:44px;transition:transform .12s,box-shadow .2s,background .2s}
 .btn:active{transform:translateY(1px)}
 .btn-yellow{background:var(--yellow);color:var(--navy);box-shadow:0 4px 14px rgba(240,176,0,.35)}
 .btn-yellow:hover{background:var(--yellow-d);box-shadow:0 6px 18px rgba(240,176,0,.42)}
-/* 电脑版桌面插件填表流程已移除：仅保留手机版 Stay / 一键跳转自动填表 */
+/* 手机版：黄色「确认完成」按钮仅桌面插件流程使用，隐藏 */
+@media(max-width:768px){#btnGenerate{display:none}}
 .btn-navy{background:var(--navy);color:#fff;box-shadow:0 4px 14px rgba(10,31,68,.28)}
 .btn-navy:hover{background:var(--navy2);box-shadow:0 6px 18px rgba(10,31,68,.34)}
 .btn-line{background:#fff;color:var(--navy);border:1px solid var(--line-2)}
@@ -258,73 +257,6 @@ footer .fine{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;f
 /* ===== Toast ===== */
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-size:13.5px;font-weight:600;border-radius:12px;padding:11px 20px;opacity:0;pointer-events:none;transition:all .25s;z-index:99;box-shadow:0 10px 30px rgba(2,12,30,.4);max-width:88vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* ===== 视觉升级 261111r（纯样式层，不改结构与行为） ===== */
-:root{
-  --paper:#F5F7FB;
-  --radius:18px;
-  --shadow-sm:0 1px 2px rgba(10,31,68,.06);
-  --shadow:0 1px 2px rgba(10,31,68,.05),0 12px 32px rgba(10,31,68,.09);
-  --shadow-lg:0 2px 4px rgba(10,31,68,.06),0 20px 48px rgba(10,31,68,.14);
-}
-::selection{background:var(--yellow-soft);color:var(--navy)}
-body{background:radial-gradient(1100px 380px at 88% -60px,rgba(255,199,44,.10),transparent 62%),radial-gradient(900px 360px at -8% -40px,rgba(26,58,112,.07),transparent 60%),var(--paper)}
-section{scroll-margin-top:78px}
-.topbar{background:rgba(255,255,255,.86);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);border-bottom:1px solid rgba(228,233,241,.85);box-shadow:0 6px 20px rgba(10,31,68,.05)}
-.brand .mark{border-radius:10px;box-shadow:0 4px 12px rgba(10,31,68,.25)}
-.nav a{border-radius:9px}
-.nav a.on{box-shadow:inset 0 0 0 1px rgba(240,176,0,.35)}
-.hero{background:linear-gradient(180deg,#E9EEF7 0%,rgba(245,247,251,0) 78%);padding:50px 0 64px}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 250px at 80% 0%,rgba(255,199,44,.16),transparent 66%);pointer-events:none}
-.hero h1{font-size:32px;letter-spacing:-.8px}
-@media(min-width:900px){.hero h1{font-size:44px}}
-.hero .pill{border-color:rgba(203,212,226,.75);box-shadow:0 2px 8px rgba(10,31,68,.07)}
-@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.hero .wrap>div:first-child,.hero .wrap>.demo-card{animation:riseIn .55s cubic-bezier(.2,.7,.3,1) both}
-.hero .wrap>.demo-card{animation-delay:.08s}
-.country-card{position:relative;overflow:hidden;border-radius:18px;padding:18px;border:1px solid rgba(228,233,241,.95);box-shadow:0 1px 2px rgba(10,31,68,.05),0 8px 24px rgba(10,31,68,.06);animation:riseIn .5s cubic-bezier(.2,.7,.3,1) both}
-.country-cards .country-card:nth-child(2){animation-delay:.06s}
-.country-cards .country-card:nth-child(3){animation-delay:.12s}
-.country-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc-accent,linear-gradient(180deg,#FFC72C,#F0B000))}
-.country-card[data-dest="MY"]{--cc-accent:linear-gradient(180deg,#FFD75E,#F0B000)}
-.country-card[data-dest="TH"]{--cc-accent:linear-gradient(180deg,#274B8F,#C8102E)}
-.country-card[data-dest="ID"]{--cc-accent:linear-gradient(180deg,#E4322B,#9E1B1B)}
-.country-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(240,176,0,.5)}
-.cc-flag{border-radius:9px;box-shadow:0 2px 8px rgba(10,31,68,.22);outline:1px solid rgba(10,31,68,.08)}
-.cc-body b{font-size:17px;letter-spacing:-.2px}
-.cc-go{background:linear-gradient(145deg,#FFD75E,var(--yellow-d));box-shadow:0 4px 12px rgba(240,176,0,.38)}
-.btn{border-radius:12px}
-.btn-yellow{background:linear-gradient(180deg,#FFD75E 0%,var(--yellow) 55%,#F5B800 100%);box-shadow:0 6px 18px rgba(240,176,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn-yellow:hover{background:linear-gradient(180deg,#FFCF3D 0%,var(--yellow-d) 100%);box-shadow:0 8px 22px rgba(240,176,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}
-.btn-navy{background:linear-gradient(180deg,var(--navy3),var(--navy));box-shadow:0 6px 18px rgba(10,31,68,.3),inset 0 1px 0 rgba(255,255,255,.12)}
-.btn-navy:hover{background:linear-gradient(180deg,#20468A,var(--navy2))}
-.btn-line{box-shadow:var(--shadow-sm)}
-.dest-bar{background:linear-gradient(180deg,#F3F7FD,#EAF0FA);border:1px solid rgba(203,212,226,.7);border-radius:14px}
-.panel{border-radius:20px;border:1px solid rgba(228,233,241,.95);box-shadow:var(--shadow)}
-.panel>h3{font-size:19px;letter-spacing:-.2px}
-.field input,.field select{background:#FBFCFE;border-radius:12px;height:48px}
-.field input:focus,.field select:focus{background:#fff;box-shadow:0 0 0 4px rgba(26,58,112,.10),0 2px 6px rgba(10,31,68,.05)}
-.field.err input,.field.err select{background:var(--red-soft)}
-.step{border-radius:18px}
-.step:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.fact{border-radius:16px}
-.faq details{border-radius:14px;transition:box-shadow .2s,border-color .2s}
-.faq details[open]{box-shadow:var(--shadow-sm);border-color:var(--line-2)}
-.kv{border-radius:14px}
-.kv dt{background:#F7F9FC}
-.upload-zone{border-radius:18px}
-.upload-zone .ic{border-radius:16px;background:linear-gradient(150deg,var(--navy2),var(--navy3));box-shadow:0 8px 20px rgba(10,31,68,.28)}
-.notice,.warn{border-radius:12px}
-footer{background:linear-gradient(180deg,#10294F 0%,var(--navy) 100%);color:#AEBBD3;border-top:none;margin-top:36px}
-footer h5{color:#fff}
-footer p,footer li{color:#AEBBD3}
-footer a{color:#FFD75E}
-footer a:hover{color:#FFE49A}
-footer .brand{color:#fff}
-footer .brand small{color:#8FA0BF}
-footer .brand .mark{background:rgba(255,255,255,.10);outline:1px solid rgba(255,255,255,.18);box-shadow:none}
-footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
-#toast{background:rgba(10,31,68,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:12px 22px;box-shadow:0 12px 34px rgba(2,12,30,.45);bottom:calc(26px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -334,7 +266,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
   <div class="wrap">
     <a class="brand" href="#/home">
       <span class="mark"><svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lgTop" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#1A3A70"/><stop offset="1" stop-color="#0A1F44"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lgTop)"/><rect x="6.5" y="5.5" width="19" height="21" rx="2.5" fill="#fff"/><rect x="6.5" y="5.5" width="11" height="21" rx="2.5" fill="#E8EEF7"/><line x1="17.5" y1="5.5" x2="17.5" y2="26.5" stroke="#B9C6DA" stroke-width="1"/><rect x="8.5" y="9.5" width="7" height="1.8" rx=".9" fill="#9FB0CC"/><rect x="8.5" y="13.5" width="5" height="1.8" rx=".9" fill="#9FB0CC"/><circle cx="21" cy="21.5" r="4.2" fill="#FFC72C"/><path d="M21 19.1L21.3 20.6L22.4 19.6L21.7 21L23.3 20.8L21.9 21.5L23.3 22.2L21.7 22L22.4 23.4L21.3 22.4L21 23.9L20.7 22.4L19.6 23.4L20.3 22L18.7 22.2L20.1 21.5L18.7 20.8L20.3 21L19.6 19.6L20.7 20.6Z" fill="#0A1F44"/></svg></span>
-      <span>入境卡办理助手<small>Arrival Cards · MY / TH / ID</small></span>
+      <span>入境卡办理助手<small>MDAC Arrival Card</small></span>
     </a>
     <nav class="nav" id="mainNav">
       <a href="#/home" data-nav="home">首页</a>
@@ -352,8 +284,8 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
       <div>
         <span class="pill"><span class="dot"></span>入境卡办理助手 · 官方免费 · 本工具辅助填写</span>
         <h1>一次填写资料，<br>自动录入官方入境卡系统</h1>
-        <div class="en">MDAC / TDAC / AIAC — fill once, auto-complete the official portals</div>
-        <p class="lead"><span class="zh">点击下方卡片进入办理：填好资料、点「一键跳转」，官方入境卡页面会自动打开并尽力录入字段，你只需核对补全并亲手提交。</span>Fill in your details below — the official arrival card opens and auto-completes; you just verify and submit.</p>
+        <div class="en">MDAC / TDAC — fill once, auto-complete the official portals</div>
+        <p class="lead"><span class="zh">点击下方卡片进入办理：填好资料、点「确认完成」，官方入境卡页面会自动打开并一键录入全部字段，你只需核对并亲手提交。</span>Fill in your details below — the official arrival card opens and auto-completes; you just verify and submit.</p>
         <div class="country-cards">
           <a class="country-card" href="#/apply" data-dest="MY">
             <span class="cc-flag" aria-hidden="true"><svg viewBox="0 0 32 22"><rect width="32" height="22" fill="#fff"/><rect y="1.2" width="32" height="3.2" fill="#C8102E"/><rect y="8.8" width="32" height="3.2" fill="#C8102E"/><rect y="17.6" width="32" height="3.2" fill="#C8102E"/><rect width="14.5" height="22" fill="#012169"/><path d="M8.6 7.6a3.8 3.8 0 100 6.8 4.8 4.8 0 01-1.4-6.7 3.4 3.4 0 011.4-.1z" fill="#FFC72C"/><circle cx="10.4" cy="9.1" r=".8" fill="#FFC72C"/></svg></span>
@@ -363,11 +295,6 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
           <a class="country-card" href="#/apply" data-dest="TH">
             <span class="cc-flag" aria-hidden="true"><svg viewBox="0 0 32 22"><rect width="32" height="22" fill="#A51931"/><rect y="3.6" width="32" height="14.8" fill="#F4F5F8"/><rect y="7.3" width="32" height="7.4" fill="#2D2A4A"/></svg></span>
             <span class="cc-body"><b>泰国入境卡</b><i>TDAC · Thailand Digital Arrival Card</i><small>免费官方申请 · 抵达前 3 天内提交</small></span>
-            <span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </a>
-          <a class="country-card" href="#/apply" data-dest="ID">
-            <span class="cc-flag" aria-hidden="true"><svg viewBox="0 0 32 22"><rect width="32" height="11" fill="#CE1126"/><rect y="11" width="32" height="11" fill="#fff"/></svg></span>
-            <span class="cc-body"><b>印度尼西亚入境卡</b><i>All Indonesia · AIAC Arrival Card</i><small>免费官方申请 · 抵达前 3 天内提交</small></span>
             <span class="cc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
         </div>
@@ -414,9 +341,9 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
         </div>
         <div class="step">
           <div class="no">STEP 02</div>
-          <h3>点「一键跳转」，自动录入</h3>
+          <h3>点「确认完成」，自动录入</h3>
           <div class="en">Confirm — official page opens &amp; auto-fills</div>
-          <p>核对无误后点<b>一键跳转</b>——官方入境卡页面自动打开，全部字段自动填入。</p>
+          <p>核对无误后点<b>确认完成</b>——官方入境卡页面自动打开，全部字段自动填入。</p>
         </div>
         <div class="step">
           <div class="no">STEP 03</div>
@@ -435,16 +362,16 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
       </div>
       <div class="faq">
         <details>
-          <summary>什么是电子入境卡？谁需要填？<small>What is an e-arrival card and who needs it?</small></summary>
-          <div class="a">马来西亚 <b>MDAC</b>、泰国 <b>TDAC</b>、印度尼西亚 <b>All Indonesia（AIAC）</b>都是官方免费在线入境申报，取代抵达时填写的纸质入境卡：外国旅客须在抵达前于<b>各国官方门户</b>在线填报；本国公民、永久居民等可豁免，具体范围以各国移民局说明为准。Malaysia MDAC, Thailand TDAC and Indonesia All Indonesia (AIAC) are free official online arrival declarations replacing paper cards; foreign visitors must fill them on the official portals before arrival.</div>
+          <summary>什么是 MDAC？谁需要填？<small>What is MDAC and who needs it?</small></summary>
+          <div class="a">MDAC（Malaysia Digital Arrival Card，马来西亚数字入境卡）取代了抵达时填写的纸质入境卡，外国旅客入境马来西亚前须在<b>官方门户网站</b>在线填报；马来西亚公民、永久居民等可豁免，具体范围以移民局说明为准。MDAC (Malaysia Digital Arrival Card) replaces the paper arrival card and must be completed online by foreign visitors before arrival.</div>
         </details>
         <details>
           <summary>什么时候提交？可以提前多久？<small>When should I submit?</small></summary>
-          <div class="a">三国均要求在<b>抵达前 3 天内</b>提交（马来西亚含提交当日），过早提交不会被接受；提交后按官方提示保存 <b>PIN 码 / 二维码</b>凭证（邮件或页面），入境时出示。All three countries require submission within 3 days before arrival. Keep the PIN / QR proof (email or on-screen) for immigration checks.</div>
+          <div class="a">官方要求行程须在<b>提交日起 3 天内（含提交当日）</b>，过早提交不会被接受；提交后处理即时完成，你会收到含 <b>PIN 码 / 二维码</b>的确认邮件。Your arrival must fall within 3 days including the submission date. Processing is instant and a confirmation email with a PIN is sent.</div>
         </details>
         <details>
           <summary>收费吗？这个网站和官方什么关系？<small>Is it free? Is this the official site?</small></summary>
-          <div class="a">官方申请<b>完全免费</b>。本站是独立的<b>辅助填写工具</b>，与各国移民局 / 官方机构无任何关联：帮你整理资料并自动填入官方表单，不代收任何官方费用。The official application is free. This site is an independent filling-assistance tool, not affiliated with any immigration authority.</div>
+          <div class="a">官方申请<b>完全免费</b>。本站是独立的<b>辅助填写工具</b>，与马来西亚移民局无任何关联：帮你整理资料并自动填入官方表单，不代收任何官方费用。The official application is free. This site is an independent filling-assistance tool, not affiliated with the Malaysia Immigration Department.</div>
         </details>
         <details>
           <summary>「自动填写」安全吗？我的资料存在哪？<small>Is auto-fill safe? Where is my data stored?</small></summary>
@@ -452,7 +379,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
         </details>
         <details>
           <summary>手机上能用自动录入吗？<small>Does auto-fill work on mobile?</small></summary>
-          <div class="a">可以。手机装好 Stay 扩展后，在「核对」页点「一键跳转自动填表」，官方页打开即自动录入，无需复制粘贴；iPhone 未装扩展时按提示把带资料的链接复制到 Safari 打开同样自动录入。最终提交仍由你在官方页面手动完成。Mobile auto-fill works via the Stay extension and the one-tap jump; on iPhone without it, paste the prefilled link into Safari.</div>
+          <div class="a">可以。手机 Safari 已装 Stay 扩展：在「核对」页点「① 生成填表码」复制，打开官方申报页后点右下角「自动填表」按钮、粘贴填表码，资料自动填入，最终提交仍由你手动完成。Mobile auto-fill works via the Stay extension plus a fill code.</div>
         </details>
       </div>
     </section>
@@ -470,7 +397,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
 
     <div class="dest-bar" id="destBar">
       <span class="dest-flag" id="destFlag" aria-hidden="true"><svg viewBox="0 0 32 22"><rect width="32" height="22" fill="#fff"/><rect y="1.2" width="32" height="3.2" fill="#C8102E"/><rect y="8.8" width="32" height="3.2" fill="#C8102E"/><rect y="17.6" width="32" height="3.2" fill="#C8102E"/><rect width="14.5" height="22" fill="#012169"/><path d="M8.6 7.6a3.8 3.8 0 100 6.8 4.8 4.8 0 01-1.4-6.7 3.4 3.4 0 011.4-.1z" fill="#FFC72C"/><circle cx="10.4" cy="9.1" r=".8" fill="#FFC72C"/></svg></span>
-      当前办理：<b id="destName">入境卡（马 / 泰 / 印）</b>
+      当前办理：<b id="destName">马来西亚入境卡（MDAC）</b>
       <a href="#/home">更换国家</a>
     </div>
 
@@ -598,7 +525,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
           <span id="travelZoneSub">只需去程机票截图 · 抵达日期、航班号、出发国自动填入 · 返程与酒店无需截图，识别到抵达日期后自动生成（可修改） · Click or drag screenshots</span>
         </div>
         <div class="ocr-status" id="travelStatus"><span class="spin"></span><span id="travelMsg"></span></div>
-        <div class="en" id="pageVer" style="font-size:11px;color:var(--mut);margin-top:6px">版本 261111s</div>
+        <div class="en" id="pageVer" style="font-size:11px;color:var(--mut);margin-top:6px">版本 261111o</div>
         <div class="grid">
           <div class="field" data-f="arrival">
             <label for="f-arrival">抵达日期<span class="en">Date of Arrival</span><span class="req">*</span></label>
@@ -705,7 +632,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
         </div>
       </div>
 
-      <div class="notice" id="destNotice"><b>提醒：</b>三国官方申请均<b>免费</b>，须在抵达前 3 天内提交；提交后保存 PIN 码 / 二维码凭证入境查验。选择国家后此处显示该国具体口径。Official applications are free; submit within 3 days before arrival.</div>
+      <div class="notice" id="destNotice"><b>提醒：</b>MDAC 官方申请<b>免费</b>，行程须在提交日起 3 天内（含当日）；提交后请查收邮件中的 PIN 码 / 二维码，入境时向移民官员出示。The official application is free; arrival must be within 3 days of submission.</div>
 
       <div class="form-actions">
         <a class="btn btn-line" href="#/home">返回首页</a>
@@ -721,7 +648,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
     <div class="sec-head">
       <div class="kicker">STEP 02 · REVIEW</div>
       <h2>核对资料<span id="reviewDest" style="font-size:19px;color:var(--navy3);font-weight:700"></span></h2>
-      <p class="sec-sub">请逐项核对与护照一致的信息，确认无误后点「一键跳转」，自动录入官方入境卡。</p>
+      <p class="sec-sub">请逐项核对与护照一致的信息，确认无误后点「确认完成」，自动录入官方入境卡。</p>
     </div>
     <div id="reviewGroups"></div>
     <label class="checkline" id="confirmLine">
@@ -732,7 +659,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
       <b>手机自动填表（已装 Stay 扩展）</b>——点「一键跳转」，全程无需复制粘贴：
       <ol style="margin:8px 0 4px;padding-left:20px">
         <li>勾选上方确认声明，点下方「一键跳转自动填表」→ 自动打开官方页并带上填表码。</li>
-        <li>官方页打开后：马来西亚自动关公告弹窗并点 <b>REGISTER</b>；泰国完成人机验证后点 <b>Arrival Card</b>；印尼选<b>「外国访客 / Foreign Visitor」</b>进入表单。表单一出现即尽力自动填入，无需粘贴。</li>
+        <li>马来西亚官网：公告弹窗会自动关闭，点官网菜单的 <b>REGISTER</b> 进入申报表单页。表单一出现，资料<b>自动填入</b>，无需粘贴。</li>
         <li>核对后由你在官方页面亲自提交。若表单一出现未自动填入，刷新官方页重试即可。</li>
       </ol>
       <div style="margin-top:12px;display:flex;justify-content:center">
@@ -741,6 +668,7 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
     </div>
     <div class="form-actions">
       <a class="btn btn-line" href="#/apply">返回修改</a>
+      <button type="button" class="btn btn-yellow" id="btnGenerate" style="margin-left:auto">确认完成 · 自动录入入境卡 · Finish &amp; Auto-fill</button>
     </div>
   </div>
 </section>
@@ -752,27 +680,26 @@ footer .fine{border-top:1px solid rgba(255,255,255,.12);color:#8FA0BF}
       <div>
         <a class="brand" href="#/home">
           <span class="mark"><svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lgTop" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#1A3A70"/><stop offset="1" stop-color="#0A1F44"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lgTop)"/><rect x="6.5" y="5.5" width="19" height="21" rx="2.5" fill="#fff"/><rect x="6.5" y="5.5" width="11" height="21" rx="2.5" fill="#E8EEF7"/><line x1="17.5" y1="5.5" x2="17.5" y2="26.5" stroke="#B9C6DA" stroke-width="1"/><rect x="8.5" y="9.5" width="7" height="1.8" rx=".9" fill="#9FB0CC"/><rect x="8.5" y="13.5" width="5" height="1.8" rx=".9" fill="#9FB0CC"/><circle cx="21" cy="21.5" r="4.2" fill="#FFC72C"/><path d="M21 19.1L21.3 20.6L22.4 19.6L21.7 21L23.3 20.8L21.9 21.5L23.3 22.2L21.7 22L22.4 23.4L21.3 22.4L21 23.9L20.7 22.4L19.6 23.4L20.3 22L18.7 22.2L20.1 21.5L18.7 20.8L20.3 21L19.6 19.6L20.7 20.6Z" fill="#0A1F44"/></svg></span>
-          <span>入境卡办理助手<small>Arrival Card Assistant · MY / TH / ID</small></span>
+          <span>入境卡办理助手<small>MDAC Arrival Card Assistant</small></span>
         </a>
-        <p>本站为独立的入境卡填写辅助工具：帮你整理资料、识别护照照片，一键填入官方表单。面向马来西亚 MDAC、泰国 TDAC 与印度尼西亚 All Indonesia（AIAC）；官方申请免费，最终提交始终由你在官方页面亲自完成。</p>
-        <p>An independent filling-assistance tool for Malaysia MDAC, Thailand TDAC and Indonesia All Indonesia (AIAC) arrival cards. The official application is free; final submission is always done by you on the official portal.</p>
+        <p>本站为独立的入境卡填写辅助工具：帮你整理资料、识别护照照片，一键填入官方表单。面向马来西亚 MDAC；官方申请免费，最终提交始终由你在官方页面亲自完成。</p>
+        <p>An independent filling-assistance tool for the Malaysia (MDAC) digital arrival card. The official application is free; final submission is always done by you on the official portal.</p>
       </div>
       <div>
         <h5>官方链接 Official</h5>
         <ul>
-          <li><a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">马来西亚 MDAC 官方入口 Malaysia Official Portal</a></li>
-          <li><a href="https://tdac.immigration.go.th/visitors/arrival" target="_blank" rel="noopener">泰国 TDAC 官方入口 Thailand Official Portal</a></li>
-          <li><a href="https://allindonesia.imigrasi.go.id/" target="_blank" rel="noopener">印尼 All Indonesia 官方入口 Indonesia Official Portal</a></li>
+          <li><a href="https://imigresen-online.imi.gov.my/mdac/main" target="_blank" rel="noopener">MDAC 官方注册入口（马来西亚）Official Portal</a></li>
+          <li><a href="https://www.imi.gov.my" target="_blank" rel="noopener">马来西亚移民局 Malaysia Immigration Dept.</a></li>
         </ul>
         <h5 style="margin-top:14px">重要提醒 Reminders</h5>
         <ul>
-          <li>抵达前 3 天内提交（三国口径一致）Submit within 3 days before arrival</li>
-          <li>提交后保存 PIN 码 / 二维码凭证（邮件或页面）Keep the PIN / QR proof after submitting</li>
+          <li>行程须在提交日起 3 天内（含当日）Arrival within 3 days of submission</li>
+          <li>提交后查收含 PIN 码 / 二维码的邮件 Check email for PIN / QR after submitting</li>
         </ul>
       </div>
     </div>
     <div class="fine">
-      <span>本站与各国移民局 / 官方机构无隶属关系 Not affiliated with any immigration authority</span>
+      <span>本站与马来西亚移民局（JIM）无隶属关系 Not affiliated with the Malaysia Immigration Department</span>
       <span>数据仅存本地浏览器 · Data stays in your browser only</span>
     </div>
   </div>
@@ -808,10 +735,9 @@ var LABELS={name:['姓名 Name','Name'],passport:['护照号 Passport No.','Pass
 var DATE_KEYS={dob:1,passportExp:1,arrival:1,departure:1};
 
 /* ===== 目的地（马来西亚 MDAC / 泰国 TDAC）===== */
-var DEST='MY',ID_MODE=false,MRZ_SUR='',MRZ_GIV='';
-function loadDest(){try{var s=localStorage.getItem('mdac_dest');if(s==='ID'){ID_MODE=true;DEST='TH'}else{ID_MODE=false;DEST=s==='TH'?'TH':'MY'}}catch(e){DEST='MY';ID_MODE=false}return DEST}
-function setDest(d){if(d==='ID'){ID_MODE=true;DEST='TH';try{localStorage.setItem('mdac_dest','ID')}catch(e){}}else{ID_MODE=false;DEST=(d==='TH'?'TH':'MY');try{localStorage.setItem('mdac_dest',DEST)}catch(e){}}}
-function isID(){return ID_MODE}
+var DEST='MY',MRZ_SUR='',MRZ_GIV='';
+function loadDest(){try{DEST=localStorage.getItem('mdac_dest')==='TH'?'TH':'MY'}catch(e){DEST='MY'}return DEST}
+function setDest(d){DEST=(d==='TH'?'TH':'MY');try{localStorage.setItem('mdac_dest',DEST)}catch(e){}}
 var TH_PROVINCES=['BANGKOK','AMNAT CHAROEN','ANG THONG','BUENG KAN','BURI RAM','CHACHOENGSAO','CHAI NAT','CHAIYAPHUM','CHANTHABURI','CHIANG MAI','CHIANG RAI','CHONBURI','CHUMPHON','KALASIN','KAMPHAENG PHET','KANCHANABURI','KHON KAEN','KRABI','LAMPANG','LAMPHUN','LOEI','LOP BURI','MAE HONG SON','MAHA SARAKHAM','MUKDAHAN','NAKHON NAYOK','NAKHON PATHOM','NAKHON PHANOM','NAKHON RATCHASIMA','NAKHON SAWAN','NAKHON SI THAMMARAT','NAN','NARATHIWAT','NONG BUA LAMPHU','NONG KHAI','NONTHABURI','PATHUM THANI','PATTANI','PHANG NGA','PHATTHALUNG','PHAYAO','PHETCHABUN','PHETCHABURI','PHICHIT','PHITSANULOK','PHRA NAKHON SI AYUTTHAYA','PHRAE','PHUKET','PRACHINBURI','PRACHUAP KHIRI KHAN','RANONG','RATCHABURI','RAYONG','ROI ET','SA KAE','SAKON NAKHON','SAMUT PRAKAN','SAMUT SAKHON','SAMUT SONGKHRAM','SARABURI','SATUN','SING BURI','SI SA KET','SONGKHLA','SUKHOTHAI','SUPHAN BURI','SURAT THANI','SURIN','TAK','TRANG','TRAT','UBON RATCHATHANI','UDON THANI','UTTHAI THANI','UTTARADIT','YALA','YASOTHON'];
 var FLAG_MY='<svg viewBox="0 0 32 22"><rect width="32" height="22" fill="#fff"/><rect y="1.2" width="32" height="3.2" fill="#C8102E"/><rect y="8.8" width="32" height="3.2" fill="#C8102E"/><rect y="17.6" width="32" height="3.2" fill="#C8102E"/><rect width="14.5" height="22" fill="#012169"/><path d="M8.6 7.6a3.8 3.8 0 100 6.8 4.8 4.8 0 01-1.4-6.7 3.4 3.4 0 011.4-.1z" fill="#FFC72C"/><circle cx="10.4" cy="9.1" r=".8" fill="#FFC72C"/></svg>';
 /* 泰国地名（中文/英文）→ 府 + 官方县/区选项名（酒店订单截图识别用） */
@@ -838,25 +764,20 @@ var STATE_KEEP={MY:'',TH:''};
 var MY_ACCOM_OPTS='';
 var ACCOM_KEEP={MY:'',TH:''};
 var TH_ACCOM_OPTS='<option value="HOTEL">酒店 / 旅馆 HOTEL</option><option value="FRIEND">亲友住所 FRIEND\'S PLACE</option><option value="OTHER">其他 OTHER</option>';
-var FLAG_ID='<svg viewBox="0 0 32 22"><rect width="32" height="11" fill="#CE1126"/><rect y="11" width="32" height="11" fill="#fff"/></svg>';
-var ID_PROVINCES=['ACEH','SUMATERA UTARA','SUMATERA BARAT','RIAU','JAMBI','SUMATERA SELATAN','BENGKULU','LAMPUNG','KEPULAUAN BANGKA BELITUNG','KEPULAUAN RIAU','DKI JAKARTA','JAWA BARAT','JAWA TENGAH','DI YOGYAKARTA','JAWA TIMUR','BANTEN','BALI','NUSA TENGGARA BARAT','NUSA TENGGARA TIMUR','KALIMANTAN BARAT','KALIMANTAN TENGAH','KALIMANTAN SELATAN','KALIMANTAN TIMUR','KALIMANTAN UTARA','SULAWESI UTARA','SULAWESI TENGAH','SULAWESI SELATAN','SULAWESI TENGGARA','GORONTALO','SULAWESI BARAT','MALUKU','MALUKU UTARA','PAPUA','PAPUA BARAT','PAPUA TENGAH','PAPUA PEGUNUNGAN','PAPUA SELATAN','PAPUA BARAT DAYA'];
 var DEST_CFG={
   MY:{name:'马来西亚入境卡（MDAC）',flag:FLAG_MY,
     notice:'<b>提醒：</b>MDAC 官方申请<b>免费</b>，行程须在提交日起 3 天内（含当日）；提交后请查收邮件中的 PIN 码 / 二维码，入境时向移民官员出示。The official application is free; arrival must be within 3 days of submission.'},
   TH:{name:'泰国入境卡（TDAC）',flag:FLAG_TH,
-    notice:'<b>提醒：</b>TDAC 官方申请<b>免费</b>，须在<b>抵达泰国前 3 天内</b>提交；官方页若出现人机验证（Turnstile）请先勾选通过，再点击 Arrival Card 进入表单，页面会自动填入。提交后凭确认邮件 / 二维码入境查验。The official application is free; submit within 3 days before arrival.'},
-  ID:{name:'印度尼西亚入境卡（All Indonesia）',flag:FLAG_ID,
-    notice:'<b>提醒：</b>All Indonesia 官方申请<b>免费</b>，须在<b>抵达印尼前 3 天内</b>提交（已取代旧 e-CD 海关与 SATUSEHAT 健康申报）。官方为多步骤表单（个人信息→旅行详情→交通地址→声明），点「一键跳转」打开官方页并尽力预填个人信息，<b>下拉/性别/各步声明请核对补全后由你亲自提交</b>，提交后保存二维码入境查验。Free; submit within 3 days before arrival.'}
+    notice:'<b>提醒：</b>TDAC 官方申请<b>免费</b>，须在<b>抵达泰国前 3 天内</b>提交；官方页若出现人机验证（Turnstile）请先勾选通过，再点击 Arrival Card 进入表单，页面会自动填入。提交后凭确认邮件 / 二维码入境查验。The official application is free; submit within 3 days before arrival.'}
 };
 function applyDestUI(){
   var th=DEST==='TH',cfg=DEST_CFG[DEST]||DEST_CFG.MY;
   document.body.classList.toggle('dest-th',th);
   document.body.classList.toggle('dest-my',!th);
-  document.body.classList.toggle('dest-id',ID_MODE);
   // 切到泰国时清空酒店地址/城市/邮编（马来西亚随机酒店示例不适用于泰国，泰国需上传酒店订单截图）
   var _st0=document.getElementById('f-state');
   var _was=(_st0&&_st0._dest)||'MY';
-  if(th&&_was!=='TH'&&_was!=='ID'){
+  if(th&&_was!=='TH'){
     ['f-address','f-address2','f-city','f-postcode'].forEach(function(id2){
       var e3=document.getElementById(id2);
       if(e3){e3.value='';try{e3.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}
@@ -905,27 +826,6 @@ function applyDestUI(){
   LABELS.address[0]=th?'住宿地址 Address':'地址第一行 Address 1';
   LABELS.address[1]=th?'Address in Thailand':'Address Line 1 (In Malaysia)';
   LABELS.accommodation[0]=th?'住宿类型 Accommodation':'住宿类型 Accommodation';
-  if(ID_MODE){
-    var cfgI=DEST_CFG.ID;
-    var eN=document.getElementById('destName');if(eN)eN.textContent=cfgI.name;
-    var eF=document.getElementById('destFlag');if(eF)eF.innerHTML=cfgI.flag;
-    var eNo=document.getElementById('destNotice');if(eNo)eNo.innerHTML=cfgI.notice;
-    var st2=$('#f-state');
-    if(st2){st2.innerHTML='<option value="">请选择 Select…</option>'+ID_PROVINCES.map(function(p){return'<option value="'+p+'">'+p+'</option>'}).join('');st2._dest='ID';st2.value=STATE_KEEP['ID']||'';}
-    setLabel('f-state','省<span class="en">Province</span><span class="req">*</span>');
-    setLabel('f-address','住宿地址（酒店名 + 街道）<span class="en">Address in Indonesia</span><span class="req">*</span>');
-    setLabel('f-city','城市 / 县<span class="en">City / Regency</span><span class="req">*</span>');
-    setLabel('f-departure','离境日期（选填）<span class="en">Date of Departure</span>');
-    setLabel('f-deptflight','离境航班（选填）<span class="en">Departure Flight No.</span>');
-    var sh2=document.getElementById('scanHint');
-    if(sh2)sh2.innerHTML='<b>识别范围：</b>护照机读区（MRZ）可识别 <b>姓名拼音、护照号、出生日期、性别、有效期、国籍</b>；出生地与联系方式在下方手动补充；<b>行程信息用下方「机票 / 酒店订单截图」自动识别</b>。';
-    var tzT2=document.getElementById('travelZoneTitle'),tzS2=document.getElementById('travelZoneSub');
-    if(tzT2)tzT2.textContent='上传机票与酒店截图，自动识别行程';
-    if(tzS2)tzS2.textContent='上传去程机票、酒店订单截图 · 抵达日期、航班号、酒店与省份均从截图识别，不会自动生成示例 · Click or drag screenshots';
-    var ph2={'f-address':'例：THE GRAND HOTEL, 100 JALAN SUDIRMAN','f-address2':'选填，如 JAKARTA 10220','f-city':'例：JAKARTA / BALI / SURABAYA','f-postcode':'印尼邮编 5 位数字，如 10220'};
-    for(var id2 in ph2){var e4=document.getElementById(id2);if(e4)e4.setAttribute('placeholder',ph2[id2])}
-    LABELS.state[0]='省 Province';LABELS.address[0]='住宿地址 Address';LABELS.address[1]='Address in Indonesia';LABELS.city[0]='城市 / 县 City/Regency';LABELS.departure[0]='离境日期（选填） Date of Departure';LABELS.deptflight[0]='离境航班（选填） Departure Flight';
-  }
 }
 function setLabel(forId,html){var l=document.querySelector('label[for="'+forId+'"]');if(l)l.innerHTML=html}
 
@@ -1007,20 +907,20 @@ var RULES={
   passport:[function(v){return /^[A-Z0-9]{5,20}$/i.test(v)},'护照号须为 5-20 位字母数字'],
   dob:[function(v){return !!v},'请选择出生日期'],
   nationality:[function(v){return !!v},'请填写国籍'],
-  pob:[function(v){return (DEST==='TH'&&!ID_MODE)?true:!!v},'请填写出生地'],
+  pob:[function(v){return DEST==='TH'?true:!!v},'请填写出生地'],
   sex:[function(v){return !!v},'请选择性别'],
-  occupation:[function(v){return (DEST==='MY'||ID_MODE)?true:!!v},'请填写职业（泰国表必填，如 ENGINEER）'],
-  passportExp:[function(v){return (DEST==='TH'&&!ID_MODE)?true:!!v},'请选择护照有效期'],
+  occupation:[function(v){return DEST==='MY'?true:!!v},'请填写职业（泰国表必填，如 ENGINEER）'],
+  passportExp:[function(v){return DEST==='TH'?true:!!v},'请选择护照有效期'],
   email:[function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)},'请填写有效的电子邮件'],
   email2:[function(v){return v===readDraft().email},'两次输入的邮箱不一致'],
   ccode:[function(v){return /^\d{1,4}$/.test(v)},'请填写 1-4 位数字的国家代码'],
   mobile:[function(v){return /^\d{6,12}$/.test(v)},'请填写 6-12 位数字的手机号（官方最多 12 位）'],
   arrival:[function(v){return !!v},'请选择抵达日期'],
-  departure:[function(v){return ID_MODE?true:!!v},'请选择离境日期'],
+  departure:[function(v){return !!v},'请选择离境日期'],
   flight:[function(v){return /^[A-Z0-9]{2,10}$/i.test(v)},'请填写航班/班次号（字母数字）'],
-  deptflight:[function(v){return (DEST==='MY'||ID_MODE)?true:/^[A-Z0-9]{2,10}$/i.test(v)},'请填写离境航班号（泰国表必填）'],
+  deptflight:[function(v){return DEST==='MY'?true:/^[A-Z0-9]{2,10}$/i.test(v)},'请填写离境航班号（泰国表必填）'],
   mode:[function(v){return !!v},'请选择出行方式'],
-  purpose:[function(v){return (DEST==='MY'||ID_MODE)?true:!!v},'请选择旅行目的（泰国表必填）'],
+  purpose:[function(v){return DEST==='MY'?true:!!v},'请选择旅行目的（泰国表必填）'],
   lastPort:[function(v){return !!v},'请填写入境前出发地'],
   accommodation:[function(v){return !!v},'请填写住宿名称'],
   address:[function(v){return !!v},'请填写住宿地址'],
@@ -1071,7 +971,6 @@ var GROUPS=[
 ];
 var HIDE_MY={occupation:1,purpose:1,deptflight:1};
 var HIDE_TH={passportExp:1,pob:1};
-var HIDE_ID={occupation:1,purpose:1,deptflight:1,departure:1};
 function dispVal(k,d){
   var el=document.getElementById(IN_IDS[k]);
   if(el&&el.tagName==='SELECT'&&el.selectedIndex>0){return el.options[el.selectedIndex].text}
@@ -1080,7 +979,7 @@ function dispVal(k,d){
 }
 function renderReview(){
   var d=readDraft();
-  var hide=ID_MODE?HIDE_ID:(DEST==='TH'?HIDE_TH:HIDE_MY);
+  var hide=DEST==='TH'?HIDE_TH:HIDE_MY;
   var html=GROUPS.map(function(g){
     var rows=g.keys.map(function(k){
       if(hide[k])return'';
@@ -1089,7 +988,7 @@ function renderReview(){
     return '<div class="review-group"><h4>'+esc(g.t)+'<a href="#/apply">修改 Edit</a></h4><dl class="kv">'+rows+'</dl></div>';
   }).join('');
   $('#reviewGroups').innerHTML=html;
-  var rd=$('#reviewDest');if(rd)rd.textContent=' · '+((ID_MODE?DEST_CFG.ID:(DEST_CFG[DEST]||DEST_CFG.MY)).name);
+  var rd=$('#reviewDest');if(rd)rd.textContent=' · '+((DEST_CFG[DEST]||DEST_CFG.MY).name);
   $('#confirmOK').checked=false;
 }
 
@@ -2183,7 +2082,7 @@ function applyTravelTexts(texts){
     if(!rd&&DEST==='TH'){rd=thDigitsDate(ret)||thFuzzyDate(ret)||thLooseDate(ret)}
     if(rd&&DEST==='TH'){rd=thWeekFix(ret,rd)}
     if(rd){retDateFound=true;if(travelSetField('f-departure',rd))done.push('离境日期(返程) '+rd);else warn.push('离境日期 '+rd+' 不在可选范围')}
-    else if(DEST==='TH'&&!ID_MODE){warn.push('返程机票的离境日期识别不明确，请手动选择离境日期（原文：'+retDbg(ret)+'）')}
+    else if(DEST==='TH'){warn.push('返程机票的离境日期识别不明确，请手动选择离境日期（原文：'+retDbg(ret)+'）')}
     if(DEST==='TH'){
       // 泰国离境航班从返程机票截图识别（不自动生成）
       var rcs=flightCands(squash(ret));
@@ -2941,7 +2840,23 @@ function runDemo(){
 
 /* ===== 初始化 ===== */
 function keyById(id){for(var k in IN_IDS){if(IN_IDS[k]===id)return k}return null}
-/* 电脑版桌面插件桥接已移除：仅保留手机版 Stay / 一键跳转自动填表 */
+/* ===== MDAC 助手插件桥接：检测插件 → 自动切换为插件模式 ===== */
+window.__mdacExt=false;
+window.addEventListener('message',function(e){
+  if(e.source!==window||!e.data||e.data.source!=='mdac-ext')return;
+  if(e.data.type==='MDAC_PONG'&&!window.__mdacExt){
+    window.__mdacExt=true;
+  }
+});
+try{window.postMessage({source:'mdac-page',type:'MDAC_PING'},'*')}catch(e){}
+(function(){
+  var n=0;
+  var iv=setInterval(function(){
+    if(window.__mdacExt||n>=6){clearInterval(iv);return}
+    n++;
+    try{window.postMessage({source:'mdac-page',type:'MDAC_PING'},'*')}catch(e){}
+  },1000);
+})();
 
 /* ===== 官方页填表器（fill.js 源码，Stay 扩展 / 书签加载共用） ===== */
 function bmMy(d,maxTries){
@@ -3170,19 +3085,6 @@ function bmMy(d,maxTries){
     if(tries>=MT){clearInterval(t);note('MDAC 助手：等待表单超时。若页面仍被弹窗遮挡，请点弹窗右上角 ×；再点官网 REGISTER 进入申报表单页；表单出现后如未自动填入，请刷新本页重试',true)}
   },1500);
 }
-function bmId(d){
-  /* 印尼 All Indonesia：多步骤 React 表单，尽力预填个人信息文本字段（前缀选择器，id 带动态后缀）。
-     国籍/出生地下拉、性别、旅行/地址/声明为自定义控件，提示用户核对补全后亲自提交。 */
-  var MT=180,tries=0,banner=null;
-  function note(m){if(!banner){banner=document.createElement('div');banner.style.cssText='position:fixed;left:14px;bottom:14px;z-index:2147483647;background:#0B2447;color:#fff;font:13px/1.6 system-ui,-apple-system,sans-serif;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:360px';banner.title='点击关闭';banner.addEventListener('click',function(){banner.remove();banner=null});document.body.appendChild(banner)}banner.textContent=m}
-  function q(p){return document.querySelector(p)}
-  function setV(sel,v){var el=q(sel);if(!el||!v)return 0;try{var ds=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value');ds.set.call(el,v)}catch(e){el.value=v}el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));return 1}
-  function dmy(iso){if(!iso)return'';var p=String(iso).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(iso)}
-  function fill(){var n=0;n+=setV('input[id^="spi_full_name_"]',d.name);n+=setV('input[id^="spi_passport_no_"]',d.passport);n+=setV('input[id^="spi_mobile_no_"]',d.mobile);n+=setV('input[id^="spi_email_"]',d.email);n+=setV('input[id^="spi_dob_"]',dmy(d.dob));n+=setV('input[id^="spi_date_of_passport_expiry_"]',dmy(d.passportExp));return n}
-  function gender(){try{var s=String(d.sex||'').toUpperCase();var want=/F|PEREMPUAN|女/.test(s)?'PEREMPUAN':'LAKI-LAKI';var els=Array.prototype.slice.call(document.querySelectorAll('input')).filter(function(e){return e.value===want});if(els[0]){var t=els[0].closest('label')||els[0].parentElement;['mousedown','mouseup','click'].forEach(function(ev){t.dispatchEvent(new MouseEvent(ev,{bubbles:true,cancelable:true,view:window}))})}}catch(e){}}
-  function tick(){tries++;if(q('input[id^="spi_full_name_"]')){fill();gender();note('印尼 All Indonesia：已尽力填入个人信息（姓名/护照号/手机/邮箱/日期）。国籍/出生地下拉、性别、旅行详情、地址与各项声明请逐步核对补全，最后由你亲自提交。');return}if(tries<MT)setTimeout(tick,1000);else note('印尼 All Indonesia：未检测到个人信息表单。请先选「外国访客 / Foreign Visitor」进入表单；资料已暂存，进入后会自动尝试填入。')}
-  tick();
-}
 function bmTh(d){
   var banner=null;
   function note(m,s){
@@ -3380,9 +3282,9 @@ function init(){
     var d=validate();
     if(d){renderReview();location.hash='#/review'}
   });
-  /* 资料定稿：标注目的地并补全泰国侧派生字段（手机版 Stay 扩展一键跳转使用） */
+  /* 资料定稿：标注目的地并补全泰国侧派生字段（推送电脑插件与手机 Stay 扩展共用） */
   function finalizeDraft(d){
-    d.dest=ID_MODE?'ID':DEST;
+    d.dest=DEST;
     /* 只在用户手动改过姓名时才记住：避免 OCR 丢字（如 WANG YAJ）被误记为正确姓名 */
     if(d.name&&d.passport&&nameEdited)saveMyProfile(d.name,d.passport);
     if(DEST==='TH'){
@@ -3400,7 +3302,19 @@ function init(){
     }catch(e){}
     return d;
   }
-  /* 电脑版「确认完成」桌面插件填表流程已移除：仅保留下方手机版一键跳转 */
+  $('#btnGenerate').addEventListener('click',function(){
+    if(!$('#confirmOK').checked){$('#confirmLine').classList.add('errtext');toast('请先勾选确认声明 Please tick the confirmation');return}
+    var d=validate();
+    if(!d){location.hash='#/apply';return}
+    /* 确认完成即直接自动录入：无中间页、无弹窗 */
+    d=finalizeDraft(d);
+    if(window.__mdacExt){
+      try{window.postMessage({source:'mdac-page',type:'MDAC_PUSH_OPEN',data:JSON.parse(JSON.stringify(d))},'*')}catch(e){}
+      toast(DEST==='TH'?'已保存资料并打开泰国官方入境卡页面，通过人机验证后自动填入':'已保存资料并打开马来西亚官方 MDAC 页面，自动填入');
+    }else{
+      toast('电脑助手未连接：手机上请用下方「手机自动填表」区的填表码 + Stay 按钮');
+    }
+  });
   /* ===== 手机填表：仅保留一键跳转自动填表（官方页悬浮按钮已移除） ===== */
   function copyText(text,okMsg,failMsg){
     var fallback=function(){
@@ -3431,11 +3345,9 @@ function init(){
     var code='';
     try{code=btoa(unescape(encodeURIComponent(JSON.stringify(d))))}catch(e){}
     if(!code){toast('生成失败，请重试');return}
-    var url=(ID_MODE
-      ?'https://allindonesia.imigrasi.go.id/'
-      :(DEST==='TH'
+    var url=(DEST==='TH'
       ?'https://tdac.immigration.go.th/visitors/arrival'
-      :'https://imigresen-online.imi.gov.my/mdac/main'))+'#mdacfill='+encodeURIComponent(code);
+      :'https://imigresen-online.imi.gov.my/mdac/main')+'#mdacfill='+encodeURIComponent(code);
     /* 环境自检：iPhone 网页版（Safari）直接跳转自动填；
        主屏幕图标（独立窗口）与微信等内置浏览器不运行填表脚本，改为复制带资料的链接，
        去 Safari 粘贴打开即自动录入 */
@@ -3449,11 +3361,9 @@ function init(){
       copyText(url,'已复制跳转链接：打开 Safari 粘贴访问，表单自动录入','复制失败，请重试');
       return;
     }
-    toast(ID_MODE
-      ?'已跳转印尼 All Indonesia：请选「外国访客 / Foreign Visitor」进入表单，个人信息会尽力自动填入，下拉/性别/各步声明请核对补全后亲自提交'
-      :(DEST==='TH'
+    toast(DEST==='TH'
       ?'已跳转泰国官方页：完成人机验证并点 Arrival Card，表单一出现即自动填入'
-      :'已跳转马来西亚官网：公告弹窗会自动关闭，请点官网菜单 REGISTER 进入申报表单页，表单一出现即自动填入'));
+      :'已跳转马来西亚官网：公告弹窗会自动关闭，请点官网菜单 REGISTER 进入申报表单页，表单一出现即自动填入');
     try{window.open(url,'_blank')}catch(e){location.href=url}
   });
   $('#confirmOK').addEventListener('change',function(){$('#confirmLine').classList.remove('errtext')});
