@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         入境卡自动填表（马来西亚 MDAC / 泰国 TDAC）
 // @namespace    https://2691199739-droid.github.io/entry-card/
-// @version      1.0.2
+// @version      1.0.4
 // @description  配合「入境卡助手」使用：从助手页点「一键跳转」带码打开官方页，进入申报表单后全部资料自动填入，无需粘贴。助手页面：https://2691199739-droid.github.io/entry-card/
 // @author       entry-card-helper
 // @match        https://imigresen-online.imi.gov.my/*
@@ -28,7 +28,16 @@ function bmMy(d,maxTries){
   function g(i){return document.getElementById(i)}
   function st(i,v){var e=g(i);if(!e||!v)return 0;e.value=v;if(e.type==='date'&&!e.value)e.value=String(v).split('/').reverse().join('-');e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));return String(e.value)===String(v)?1:0}
   function ss(i,v){var e=g(i);if(!e||!v)return 0;return ssEl(e,v)}
-  function ssEl(e,v){if(!e||!v)return 0;var val=String(v).toUpperCase().replace(/\s+/g,'');var words=String(v).toUpperCase().split(/\s+/).filter(Boolean);var o=e.options;if(!o)return 0;var j;for(j=0;j<o.length;j++){var ov=String(o[j].value).toUpperCase().replace(/\s+/g,'');var otc=String(o[j].text).replace(/\s+/g,'').toUpperCase();if(ov===val||otc===val){e.value=o[j].value;e.dispatchEvent(new Event('change',{bubbles:true}));return 1}}if(val.length>=3){for(j=0;j<o.length;j++){var ov2=String(o[j].value).toUpperCase().replace(/\s+/g,'');if(ov2.indexOf(val)>-1){e.value=o[j].value;e.dispatchEvent(new Event('change',{bubbles:true}));return 1}}}for(j=0;j<o.length;j++){var tt=String(o[j].text).toUpperCase();var toks=tt.split(/[^A-Z0-9]+/).filter(Boolean);if(words.length&&words.every(function(w){return toks.some(function(tk){return tk.indexOf(w)===0})})){e.value=o[j].value;e.dispatchEvent(new Event('change',{bubbles:true}));return 1}}for(j=0;j<o.length;j++){var tt2=String(o[j].text).toUpperCase();if(words.length&&words.every(function(w){return tt2.indexOf(w)>-1})){e.value=o[j].value;e.dispatchEvent(new Event('change',{bubbles:true}));return 1}}return 0}
+  function ssEl(e,v){if(!e||!v)return 0;var val=String(v).toUpperCase().replace(/\s+/g,'');var words=String(v).toUpperCase().split(/\s+/).filter(Boolean);var o=e.options;if(!o)return 0;var j;
+  /* 1) 精确：option value 或 text（去空格）等于 val，优先命中，避免短码误匹配 */
+  for(j=0;j<o.length;j++){var ov=String(o[j].value).toUpperCase().replace(/\s+/g,'');var otc=String(o[j].text).replace(/\s+/g,'').toUpperCase();if(ov===val||otc===val){e.value=o[j].value;e.dispatchEvent(new Event('change',{bubbles:true}));return 1}}
+  /* 2) option value 包含 val（3 字码以上才用，防止单字符/双字符误匹配） */
+  if(val.length>=3){for(j=0;j<o.length;j++){var ov2=String(o[j].value).toUpperCase().replace(/\s+/g,'');if(ov2.indexOf(val)>-1){e.value=o[j].value;e.dispatchEvent(new Event('change',{bubbles:true}));return 1}}}
+  /* 3) 单词前缀匹配：THA -> THAILAND，避免 SOUTH AFRICA（SOUTHAFRICA 含 THA）被误命中 */
+  for(j=0;j<o.length;j++){var tt=String(o[j].text).toUpperCase();var toks=tt.split(/[^A-Z0-9]+/).filter(Boolean);if(words.length&&words.every(function(w){return toks.some(function(tk){return tk.indexOf(w)===0})})){e.value=o[j].value;e.dispatchEvent(new Event('change',{bubbles:true}));return 1}}
+  /* 4) 兜底：任意位置子串（旧逻辑，放最后） */
+  for(j=0;j<o.length;j++){var tt2=String(o[j].text).toUpperCase();if(words.length&&words.every(function(w){return tt2.indexOf(w)>-1})){e.value=o[j].value;e.dispatchEvent(new Event('change',{bubbles:true}));return 1}}
+  return 0}
   /* 州代码→官方名称关键词（官方州下拉是名称体系，如 WP KUALA LUMPUR） */
   var MY_STATE_ALIAS={'01':['JOHOR'],'02':['KEDAH'],'03':['KELANTAN'],'04':['MELAKA','MALACCA'],'05':['NEGERI SEMBILAN','SEMBILAN'],'06':['PAHANG'],'07':['PULAU PINANG','PENANG'],'08':['PERAK'],'09':['PERLIS'],'10':['SELANGOR'],'11':['TERENGGANU'],'12':['SABAH'],'13':['SARAWAK'],'14':['KUALA LUMPUR'],'15':['LABUAN'],'16':['PUTRAJAYA']};
   /* 中文城市/常用缩写 → 英文（官方城市列表是英文） */
@@ -135,13 +144,7 @@ function bmMy(d,maxTries){
       return t.join(' ').toLowerCase();
     }
     function S(e,v){
-      if(e.tagName==='SELECT'){
-        var o=e.options;
-        for(var j=0;j<o.length;j++){
-          if(o[j].text.toLowerCase().indexOf(String(v).toLowerCase())>-1){e.value=o[j].value;e.dispatchEvent(new Event('change',{bubbles:true}));return 1}
-        }
-        return 0;
-      }
+      if(e.tagName==='SELECT'){return ssEl(e,v)}
       e.value=v;
       if(e.type==='date'&&!e.value)e.value=String(v).split('/').reverse().join('-');
       e.dispatchEvent(new Event('input',{bubbles:true}));
@@ -438,7 +441,8 @@ function bmTh(d){
             /* 存码带时间戳：30 分钟内（同标签页 REGISTER 整页跳转 / 刷新重试）有效，
                过期自动忽略，避免隔天旧资料被再次自动填入 */
             try{sessionStorage.setItem('mdac_fill',JSON.stringify({t:Date.now(),raw:raw}))}catch(e){}
-            /* 隐私：填表码含个人资料，解析成功后立即从地址栏移除，避免留在浏览器历史记录 */
+            /* 隐私：填表码含个人资料，解析成功后立即从地址栏移除，
+               避免留在浏览器历史记录/最近打开列表里 */
             try{
               if(location.hash&&location.hash.indexOf('mdacfill')>-1){
                 history.replaceState(null,'',location.pathname+location.search);
@@ -480,23 +484,5 @@ function bmTh(d){
       bmMy(d,autoMode?180:30);
     }catch(e){bail('填表脚本出错：'+(e&&e.message?e.message:'未知错误')+'。请截图反馈给管理员')}
   };
-  window.__entryFillLoaded=1;
-})();
-(function(){
-  /* 一键跳转自动填表：链接带 #mdacfill= 码（或本会话 30 分钟内已存码）→ 不弹窗、直接等待表单并填入 */
-  function autoRun(){
-    try{
-      var hm=location.hash.match(/mdacfill=([^&#]*)/);
-      var sv=null;
-      try{sv=sessionStorage.getItem('mdac_fill')}catch(e){}
-      /* 会话码带时间戳：超 30 分钟视为旧资料，不自动填，避免隔天误填旧数据 */
-      if(sv){
-        var ok=false;
-        try{var o=JSON.parse(sv);if(o&&o.raw&&o.t&&Date.now()-o.t<30*60*1000)ok=true}catch(e){}
-        if(!ok)sv=null;
-      }
-      if(hm||sv){window.__entryFill&&window.__entryFill(true)}
-    }catch(e){}
-  }
-  if(document.body){autoRun()}else{document.addEventListener('DOMContentLoaded',autoRun)}
+  if(window.__entryFillLoaded){window.__entryFill()}else{window.__entryFillLoaded=1;window.__entryFill()}
 })();
