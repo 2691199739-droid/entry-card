@@ -525,7 +525,7 @@ footer .fine{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;f
           <span id="travelZoneSub">只需去程机票截图 · 抵达日期、航班号、出发国自动填入 · 返程与酒店无需截图，识别到抵达日期后自动生成（可修改） · Click or drag screenshots</span>
         </div>
         <div class="ocr-status" id="travelStatus"><span class="spin"></span><span id="travelMsg"></span></div>
-        <div class="en" id="pageVer" style="font-size:11px;color:var(--mut);margin-top:6px">版本 261111o</div>
+        <div class="en" id="pageVer" style="font-size:11px;color:var(--mut);margin-top:6px">版本 261111o2</div>
         <div class="grid">
           <div class="field" data-f="arrival">
             <label for="f-arrival">抵达日期<span class="en">Date of Arrival</span><span class="req">*</span></label>
@@ -632,7 +632,7 @@ footer .fine{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;f
         </div>
       </div>
 
-      <div class="notice" id="destNotice"><b>提醒：</b>MDAC 官方申请<b>免费</b>，行程须在提交日起 3 天内（含当日）；提交后请查收邮件中的 PIN 码 / 二维码，入境时向移民官员出示。The official application is free; arrival must be within 3 days of submission.</div>
+      <div class="notice" id="destNotice"><b>提醒：</b>MDAC 官方申请<b>免费</b>，行程须在提交日起 3 天内（含当日）；提交后请查收邮件中的 PIN 码 / 二维码，入境时向移民官员出示。<b>2027-01-01 起</b> MDAC 改经 MyNIISe App / NIISe 门户提交并新增健康申报；旧网页入口若打不开或城市等字段无法自动填入，请改用官方新通道。The official application is free; arrival must be within 3 days of submission. From 1 Jan 2027 MDAC moves to the MyNIISe app / NIISe portal with a health declaration.</div>
 
       <div class="form-actions">
         <a class="btn btn-line" href="#/home">返回首页</a>
@@ -766,7 +766,7 @@ var ACCOM_KEEP={MY:'',TH:''};
 var TH_ACCOM_OPTS='<option value="HOTEL">酒店 / 旅馆 HOTEL</option><option value="FRIEND">亲友住所 FRIEND\'S PLACE</option><option value="OTHER">其他 OTHER</option>';
 var DEST_CFG={
   MY:{name:'马来西亚入境卡（MDAC）',flag:FLAG_MY,
-    notice:'<b>提醒：</b>MDAC 官方申请<b>免费</b>，行程须在提交日起 3 天内（含当日）；提交后请查收邮件中的 PIN 码 / 二维码，入境时向移民官员出示。The official application is free; arrival must be within 3 days of submission.'},
+    notice:'<b>提醒：</b>MDAC 官方申请<b>免费</b>，行程须在提交日起 3 天内（含当日）；提交后请查收邮件中的 PIN 码 / 二维码，入境时向移民官员出示。<b>2027-01-01 起</b> MDAC 改经 MyNIISe App / NIISe 门户提交并新增健康申报；旧网页入口若打不开或城市等字段无法自动填入，请改用官方新通道。The official application is free; arrival must be within 3 days of submission. From 1 Jan 2027 MDAC moves to the MyNIISe app / NIISe portal with a health declaration.'},
   TH:{name:'泰国入境卡（TDAC）',flag:FLAG_TH,
     notice:'<b>提醒：</b>TDAC 官方申请<b>免费</b>，须在<b>抵达泰国前 3 天内</b>提交；官方页若出现人机验证（Turnstile）请先勾选通过，再点击 Arrival Card 进入表单，页面会自动填入。提交后凭确认邮件 / 二维码入境查验。The official application is free; submit within 3 days before arrival.'}
 };
@@ -3346,7 +3346,7 @@ function init(){
     try{code=btoa(unescape(encodeURIComponent(JSON.stringify(d))))}catch(e){}
     if(!code){toast('生成失败，请重试');return}
     var url=(DEST==='TH'
-      ?'https://tdac.immigration.go.th/visitors/arrival'
+      ?'https://tdac.immigration.go.th/arrival-card/'
       :'https://imigresen-online.imi.gov.my/mdac/main')+'#mdacfill='+encodeURIComponent(code);
     /* 环境自检：iPhone 网页版（Safari）直接跳转自动填；
        主屏幕图标（独立窗口）与微信等内置浏览器不运行填表脚本，改为复制带资料的链接，
