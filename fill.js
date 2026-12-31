@@ -105,12 +105,19 @@ function bmMy(d,maxTries){
         if(!D.state){res({n:n,miss:miss});return}
         if(fillState(D)){
           n++;
-          var tries=0,cok=0,counted=false;
+          var tries=0,cok=0,counted=false,stable=0;
           var t=setInterval(function(){
             tries++;
-            if(!cok&&D.city){var ce0=g('accommodationCity');if(!ce0||!ce0.options||ce0.options.length<=1)provokeCityLoad();cok=fillCity(D)}
+            /* 持久化守卫：官方异步重载城市列表会清空已选值；填成功后继续监视，被清空即重填 */
+            var ce0=g('accommodationCity');
+            var cur=ce0?String(ce0.value||''):'';
+            if(D.city&&(!cur||cur==='0')){
+              stable=0;
+              if(!ce0||!ce0.options||ce0.options.length<=1)provokeCityLoad();
+              if(fillCity(D))cok=1;
+            }else if(D.city&&cok){stable++}
             if(cok&&!counted){counted=true;n++}
-            if(cok||tries>=40){
+            if((cok&&stable>=6)||tries>=40){
               clearInterval(t);
               if(!cok&&D.city){cok=fillCity(D)}
               if(!cok&&D.postcode&&g('accommodationPostcode')&&!g('accommodationPostcode').value){if(st('accommodationPostcode',D.postcode))n++}
