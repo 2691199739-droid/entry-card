@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         入境卡自动填表（马来西亚 MDAC / 泰国 TDAC）
 // @namespace    https://2691199739-droid.github.io/entry-card/
-// @version      1.0.6
+// @version      1.0.7
 // @description  配合「入境卡助手」使用：从助手页点「一键跳转」带码打开官方页，进入申报表单后全部资料自动填入，无需粘贴。助手页面：https://2691199739-droid.github.io/entry-card/
 // @author       entry-card-helper
 // @match        https://imigresen-online.imi.gov.my/*
@@ -110,6 +110,65 @@ function bmMy(d,maxTries){
   }
   function fmt(iso){if(!iso)return '';var p=String(iso).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(iso)}
   function mapData(x){return{name:x.name,passNo:x.passport,dob:fmt(x.dob),nationality:x.nationality,pob:x.pob,sex:x.sex==='Male'?'1':(x.sex==='Female'?'2':''),passExp:fmt(x.passportExp),email:x.email,confirmEmail:x.email,region:x.ccode,mobile:x.mobile,arr:fmt(x.arrival),dep:fmt(x.departure),vessel:x.flight,mode:x.mode==='Air'?'1':(x.mode==='Land'?'2':(x.mode==='Sea'?'3':'')),embark:x.lastPortName||x.lastPort,stay:x.accommodation,addr1:x.address,addr2:x.address2||'',state:x.state,city:x.city,postcode:x.postcode}}
+  /* 自定义下拉城市：官方 City 需「点开触发器 → 点选项」，非原生 select 赋值可达 */
+  function cityWrap(){
+    var kws=['city','town','bandar','daerah','district','pekan','kota','mukim'];
+    var labels=[].slice.call(document.querySelectorAll('label'));
+    for(var i=0;i<labels.length;i++){
+      var t=(labels[i].textContent||'').toLowerCase();
+      var hit=false;for(var k=0;k<kws.length;k++){if(t.indexOf(kws[k])>-1){hit=true;break}}
+      if(!hit)continue;
+      var w=labels[i].closest('.mat-form-field,.form-group,.mb-3,.mb-2,.control-group,.field')||labels[i].parentElement;
+      if(w)return w;
+    }
+    var el=document.querySelector('[id*="city" i],[name*="city" i],[placeholder*="city" i]');
+    if(el)return el.closest('.mat-form-field,.form-group,.mb-3,.mb-2,.control-group,.field')||el.parentElement;
+    return null;
+  }
+  function cityShown(D){
+    var ce=g('accommodationCity');
+    if(ce&&ce.value&&ce.value!=='0')return true;
+    var w=cityWrap();if(!w||!D.city)return false;
+    /* 只读触发器/显示元素文本；隐藏菜单里的选项文字不算已选 */
+    var disp=w.querySelector('.dropdown-toggle,.select2-selection__rendered,.select2-choice,[role=combobox],button,input:not([type=hidden])');
+    var txt=String((disp&&(disp.textContent||disp.value))||'').toUpperCase();
+    var ws=cityKw(D.city);
+    return ws.length>0&&ws.every(function(x){return txt.indexOf(x)>-1});
+  }
+  function fireClick(el){
+    try{el.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}))}catch(e){}
+    try{el.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}))}catch(e){}
+    try{el.click()}catch(e){}
+    try{if(window.jQuery)window.jQuery(el).trigger('click')}catch(e){}
+  }
+  var cityBusy=false;
+  function pickCityCustom(D,cb){
+    var w=cityWrap();if(!w){cb(false);return}
+    var trig=w.querySelector('[role=combobox],[role=button],button,.dropdown-toggle,.select2-selection,.select2-choice,a.btn')||w.querySelector('input:not([type=hidden]),.form-control');
+    if(!trig){cb(false);return}
+    fireClick(trig);
+    setTimeout(function(){
+      var sb=document.querySelector('.select2-search__field,.select2-input,input[role=searchbox],.dropdown-menu input[type=text],.tt-input');
+      var hasSb=!!(sb&&sb.offsetWidth);
+      if(hasSb){try{sb.focus()}catch(e){}sb.value=D.city;sb.dispatchEvent(new Event('input',{bubbles:true}));sb.dispatchEvent(new Event('keyup',{bubbles:true}));}
+      setTimeout(function(){
+        var ws=cityKw(D.city),best=null;
+        var opts=[].slice.call(document.querySelectorAll('mat-option,.mat-option,[role=option],li[class*="option"],.dropdown-menu li,.dropdown-menu a,.select2-results__option,.tt-suggestion,.autocomplete-suggestion,ul[role=listbox] li'));
+        for(var i=0;i<opts.length;i++){
+          var o=opts[i];
+          try{if(o.getBoundingClientRect().height<5)continue}catch(e){continue}
+          var st=(o.textContent||'').toUpperCase().replace(/\s+/g,' ').trim();
+          if(!st||!ws.length)continue;
+          if(st===ws.join(' ')){best=o;break}
+          if(!best&&ws.every(function(x){return st.indexOf(x)>-1}))best=o;
+        }
+        if(!best){cb(false);return}
+        /* 列表项里的可点节点（a/button）才是真实点击目标 */
+        fireClick(best.querySelector('a,button,[tabindex]')||best);
+        setTimeout(function(){cb(cityShown(D))},350);
+      },hasSb?450:120);
+    },450);
+  }
   function directFill(D){
     var n=0,miss=[];
     var T1=[['name',D.name],['passNo',D.passNo],['dob',D.dob],['passExpDte',D.passExp],['email',D.email],['confirmEmail',D.confirmEmail],['mobile',D.mobile],['arrDt',D.arr],['depDt',D.dep],['vesselNm',D.vessel],['accommodationAddress1',D.addr1],['accommodationAddress2',D.addr2],['accommodationPostcode',D.postcode]];
@@ -126,12 +185,13 @@ function bmMy(d,maxTries){
           var t=setInterval(function(){
             tries++;
             /* 持久化守卫：官方异步重载城市列表会清空已选值；填成功后继续监视，被清空即重填 */
-            var ce0=g('accommodationCity');
-            var cur=ce0?String(ce0.value||''):'';
-            if(D.city&&(!cur||cur==='0')){
+            var shown=cityShown(D);
+            if(D.city&&!shown){
               stable=0;
+              var ce0=g('accommodationCity');
               if(!ce0||!ce0.options||ce0.options.length<=1)provokeCityLoad();
               if(fillCity(D))cok=1;
+              else if(!cityBusy){cityBusy=true;pickCityCustom(D,function(ok){cityBusy=false;if(ok)cok=1;})}
             }else if(D.city&&cok){stable++}
             if(cok&&!counted){counted=true;n++}
             if((cok&&stable>=6)||tries>=40){
